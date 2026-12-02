@@ -1,10 +1,109 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>Start Page</title>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    </head>
-    <body>
-        <h1>Hello World!</h1>
-    </body>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercado Libre</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="icon" href="assets/img/logo.png">
+</head>
+<!-- para ver el modo admin: <body data-sesion="activa" data-rol="admin"> -->
+<body>
+
+    <div class="barra-admin admin-only">
+        <div class="container">
+            <span>Modo administrador</span>
+            <a class="btn btn-sm" href="editor.html">✏️ Editar productos</a>
+        </div>
+    </div>
+
+    <header class="top">
+        <div class="container">
+            <a class="logo" href="index.html"><img src="assets/img/logo.png" alt="Mercado Libre"></a>
+            <form class="buscar" action="index.html">
+                <input type="text" name="q" placeholder="Buscar productos, marcas y más...">
+                <button type="submit">Buscar</button>
+            </form>
+            <nav>
+                <a class="solo-invitado" href="#">Crea tu cuenta</a>
+                <a class="solo-invitado" href="login.html">Ingresa</a>
+                <a class="solo-sesion" href="index.html">Salir</a>
+                <a href="#">Mis compras</a>
+                <a href="#">🛒</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2>Productos</h2>
+        <div class="productos">
+            <div class="producto">
+                <a class="btn btn-sm editar admin-only" href="editor.html?id=1">✏️ Editar</a>
+                <img src="assets/img/delantal-orangutan.webp" alt="Delantal de cocina divertido de orangután">
+                <p class="antes">$329</p>
+                <p class="precio">$199</p>
+                <p class="envio">Envío gratis</p>
+                <p class="nombre">Delantal de cocina divertido de orangután</p>
+            </div>
+            <div class="producto">
+                <a class="btn btn-sm editar admin-only" href="editor.html?id=2">✏️ Editar</a>
+                <img src="assets/img/delantal-orangutan.webp" alt="Delantal impermeable estampado 3D">
+                <p class="precio">$249</p>
+                <p class="envio">Envío gratis</p>
+                <p class="nombre">Delantal impermeable estampado 3D</p>
+            </div>
+            <div class="producto">
+                <a class="btn btn-sm editar admin-only" href="editor.html?id=3">✏️ Editar</a>
+                <img src="assets/img/delantal-orangutan.webp" alt="Delantal para parrilla y asados">
+                <p class="antes">$399</p>
+                <p class="precio">$279</p>
+                <p class="envio">Envío gratis</p>
+                <p class="nombre">Delantal para parrilla y asados</p>
+            </div>
+            <div class="producto">
+                <a class="btn btn-sm editar admin-only" href="editor.html?id=4">✏️ Editar</a>
+                <img src="assets/img/delantal-orangutan.webp" alt="Delantal gracioso para regalo">
+                <p class="precio">$219</p>
+                <p class="envio">Envío gratis</p>
+                <p class="nombre">Delantal gracioso para regalo</p>
+            </div>
+            <div class="producto">
+                <a class="btn btn-sm editar admin-only" href="editor.html?id=5">✏️ Editar</a>
+                <img src="assets/img/delantal-orangutan.webp" alt="Delantal de chef para hombre y mujer">
+                <p class="antes">$299</p>
+                <p class="precio">$189</p>
+                <p class="envio">Envío gratis</p>
+                <p class="nombre">Delantal de chef para hombre y mujer</p>
+            </div>
+            <div class="producto">
+                <a class="btn btn-sm editar admin-only" href="editor.html?id=6">✏️ Editar</a>
+                <img src="assets/img/delantal-orangutan.webp" alt="Delantal de cocina con tirantes largos">
+                <p class="precio">$229</p>
+                <p class="envio">Envío gratis</p>
+                <p class="nombre">Delantal de cocina con tirantes largos</p>
+            </div>
+            <div class="producto">
+                <a class="btn btn-sm editar admin-only" href="editor.html?id=7">✏️ Editar</a>
+                <img src="assets/img/delantal-orangutan.webp" alt="Delantal para talleres de cocina">
+                <p class="precio">$259</p>
+                <p class="envio">Envío gratis</p>
+                <p class="nombre">Delantal para talleres de cocina</p>
+            </div>
+            <div class="producto">
+                <a class="btn btn-sm editar admin-only" href="editor.html?id=8">✏️ Editar</a>
+                <img src="assets/img/delantal-orangutan.webp" alt="Delantal orangután edición especial">
+                <p class="antes">$459</p>
+                <p class="precio">$349</p>
+                <p class="envio">Envío gratis</p>
+                <p class="nombre">Delantal orangután edición especial</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="pie">
+        <p>Proyecto de Aplicaciones Web, ITSON. No es el sitio oficial de Mercado Libre.</p>
+    </footer>
+
+</body>
 </html>

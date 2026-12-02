@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar productos | Mercado Libre</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/editor.css">
+    <link rel="icon" href="assets/img/logo.png">
+</head>
+<body>
+
+    <header class="editor-header">
+        <div class="container editor-header-inner">
+            <a class="brand" href="index.html" aria-label="Mercado Libre, volver a la tienda">
+                <img src="assets/img/logo.png" alt="">
+                <span class="brand-name">mercado<small>libre</small></span>
+            </a>
+            <nav aria-label="Panel de administrador">
+                <a href="index.html">Volver a la tienda</a>
+                <span class="chip-admin">Admin</span>
+                <a href="index.html">Salir</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="editor-titulo">
+        <div class="container">
+            <h1>Editar productos</h1>
+            <p>Agrega, cambia o elimina los productos que se muestran en la tienda.</p>
+        </div>
+    </section>
+
+    <main class="container editor-layout">
+
+        <section class="panel editor-form" aria-labelledby="form-titulo">
+            <div class="panel-cabecera">
+                <h2 id="form-titulo">Nuevo producto</h2>
+            </div>
+            <!-- cambiar action a editor.jsp -->
+            <form class="panel-cuerpo" id="form-producto" action="editor.html" method="post">
+                <input type="hidden" name="id" id="id" value="">
+
+                <div class="vista-previa">La imagen aparecerá aquí</div>
+
+                <div class="campo">
+                    <label for="title">Título</label>
+                    <input id="title" name="title" type="text" required>
+                </div>
+
+                <div class="campo">
+                    <label for="detail">Detalle</label>
+                    <textarea id="detail" name="detail"></textarea>
+                </div>
+
+                <div class="fila-doble">
+                    <div class="campo">
+                        <label for="precio">Precio</label>
+                        <div class="prefijo"><span>$</span><input id="precio" name="precio" type="number" min="0" step="0.01" required></div>
+                    </div>
+                    <div class="campo">
+                        <label for="anterior">Precio anterior</label>
+                        <div class="prefijo"><span>$</span><input id="anterior" name="anterior" type="number" min="0" step="0.01"></div>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="img">Imagen (ruta o url)</label>
+                    <input id="img" name="img" type="text" placeholder="assets/img/mi-producto.webp">
+                    <p class="ayuda">Guarda la imagen en la carpeta assets/img y escribe aquí su ruta.</p>
+                </div>
+
+                <div class="campo">
+                    <label for="enlace">Enlace</label>
+                    <input id="enlace" name="enlace" type="text" placeholder="#">
+                </div>
+
+                <div class="form-acciones">
+                    <button class="btn btn-primary" type="submit" name="accion" value="guardar" id="btn-guardar">Guardar producto</button>
+                    <button class="btn btn-soft" type="reset">Limpiar</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel" aria-labelledby="lista-titulo">
+            <div class="panel-cabecera">
+                <h2 id="lista-titulo">Productos publicados (8)</h2>
+            </div>
+            <div class="tabla-scroll">
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Imagen</th>
+                            <th>Producto</th>
+                            <th>Precio</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                            <tr>
+                                <td class="col-id">1</td>
+                                <td><div class="miniatura"><img src="assets/img/delantal-orangutan.webp" alt=""></div></td>
+                                <td>
+                                    <div class="t-titulo">Delantal de cocina divertido, estampado de orangután bebé</div>
+                                    <div class="t-detalle">Delantal de cocina con estampado de orangután bebé. Poliéster lavable.</div>
+                                </td>
+                                <td class="t-precio">$199<div class="t-oferta">40% OFF</div></td>
+                                <td>
+                                    <div class="acciones">
+                                        <a class="btn btn-soft btn-sm" href="editor.html?id=1">Editar</a>
+                                        <a class="btn btn-danger-soft btn-sm" href="editor.html?accion=eliminar&amp;id=1">Eliminar</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="col-id">2</td>
+                                <td><div class="miniatura"><img src="assets/img/delantal-orangutan.webp" alt=""></div></td>
+                                <td>
+                                    <div class="t-titulo">Delantal impermeable estampado 3D con tirantes ajustables</div>
+                                    <div class="t-detalle">Impermeable, con tirantes ajustables y estampado 3D.</div>
+                                </td>
+                                <td class="t-precio">$249</td>
+                                <td>
+                                    <div class="acciones">
+                                        <a class="btn btn-soft btn-sm" href="editor.html?id=2">Editar</a>
+                                        <a class="btn btn-danger-soft btn-sm" href="editor.html?accion=eliminar&amp;id=2">Eliminar</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="col-id">3</td>
+                                <td><div class="miniatura"><img src="assets/img/delantal-orangutan.webp" alt=""></div></td>
+                                <td>
+                                    <div class="t-titulo">Delantal para parrilla y asados, estampado de mono</div>
+                                    <div class="t-detalle">Ideal para parrilladas. Tela resistente a manchas.</div>
+                                </td>
+                                <td class="t-precio">$279<div class="t-oferta">30% OFF</div></td>
+                                <td>
+                                    <div class="acciones">
+                                        <a class="btn btn-soft btn-sm" href="editor.html?id=3">Editar</a>
+                                        <a class="btn btn-danger-soft btn-sm" href="editor.html?accion=eliminar&amp;id=3">Eliminar</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="col-id">4</td>
+                                <td><div class="miniatura"><img src="assets/img/delantal-orangutan.webp" alt=""></div></td>
+                                <td>
+                                    <div class="t-titulo">Delantal gracioso para regalo, talla única unisex</div>
+                                    <div class="t-detalle">Talla única, unisex. Perfecto para regalar.</div>
+                                </td>
+                                <td class="t-precio">$219</td>
+                                <td>
+                                    <div class="acciones">
+                                        <a class="btn btn-soft btn-sm" href="editor.html?id=4">Editar</a>
+                                        <a class="btn btn-danger-soft btn-sm" href="editor.html?accion=eliminar&amp;id=4">Eliminar</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="col-id">5</td>
+                                <td><div class="miniatura"><img src="assets/img/delantal-orangutan.webp" alt=""></div></td>
+                                <td>
+                                    <div class="t-titulo">Delantal de chef para hombre y mujer, poliéster</div>
+                                    <div class="t-detalle">Delantal de chef de poliéster, ligero y cómodo.</div>
+                                </td>
+                                <td class="t-precio">$189<div class="t-oferta">37% OFF</div></td>
+                                <td>
+                                    <div class="acciones">
+                                        <a class="btn btn-soft btn-sm" href="editor.html?id=5">Editar</a>
+                                        <a class="btn btn-danger-soft btn-sm" href="editor.html?accion=eliminar&amp;id=5">Eliminar</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="col-id">6</td>
+                                <td><div class="miniatura"><img src="assets/img/delantal-orangutan.webp" alt=""></div></td>
+                                <td>
+                                    <div class="t-titulo">Delantal de cocina con tirantes largos, lavable</div>
+                                    <div class="t-detalle">Tirantes largos que se pueden anudar al frente o atrás.</div>
+                                </td>
+                                <td class="t-precio">$229</td>
+                                <td>
+                                    <div class="acciones">
+                                        <a class="btn btn-soft btn-sm" href="editor.html?id=6">Editar</a>
+                                        <a class="btn btn-danger-soft btn-sm" href="editor.html?accion=eliminar&amp;id=6">Eliminar</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="col-id">7</td>
+                                <td><div class="miniatura"><img src="assets/img/delantal-orangutan.webp" alt=""></div></td>
+                                <td>
+                                    <div class="t-titulo">Delantal estampado para talleres de cocina y repostería</div>
+                                    <div class="t-detalle">Estampado divertido para talleres de cocina y repostería.</div>
+                                </td>
+                                <td class="t-precio">$259</td>
+                                <td>
+                                    <div class="acciones">
+                                        <a class="btn btn-soft btn-sm" href="editor.html?id=7">Editar</a>
+                                        <a class="btn btn-danger-soft btn-sm" href="editor.html?accion=eliminar&amp;id=7">Eliminar</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="col-id">8</td>
+                                <td><div class="miniatura"><img src="assets/img/delantal-orangutan.webp" alt=""></div></td>
+                                <td>
+                                    <div class="t-titulo">Delantal orangután bebé, edición especial reforzada</div>
+                                    <div class="t-detalle">Edición especial con costuras reforzadas.</div>
+                                </td>
+                                <td class="t-precio">$349<div class="t-oferta">24% OFF</div></td>
+                                <td>
+                                    <div class="acciones">
+                                        <a class="btn btn-soft btn-sm" href="editor.html?id=8">Editar</a>
+                                        <a class="btn btn-danger-soft btn-sm" href="editor.html?accion=eliminar&amp;id=8">Eliminar</a>
+                                    </div>
+                                </td>
+                            </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

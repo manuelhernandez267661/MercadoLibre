@@ -1,0 +1,145 @@
+/* header */
+.top {
+    background: var(--ml-yellow);
+    padding: 10px 0;
+}
+
+.top .container,
+.barra-admin .container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo img {
+    width: 54px;
+}
+
+.buscar {
+    flex: 1;
+    display: flex;
+    max-width: 600px;
+}
+
+.buscar input {
+    flex: 1;
+    height: 40px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 4px 0 0 4px;
+}
+
+.buscar button {
+    height: 40px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 0 4px 4px 0;
+    background: #fff;
+    border-left: 1px solid #ddd;
+}
+
+.top nav {
+    display: flex;
+    gap: 18px;
+    margin-left: auto;
+    font-size: 14px;
+}
+
+/* barra del admin */
+.barra-admin {
+    background: #2D3277;
+    color: #fff;
+    padding: 8px 0;
+    font-size: 14px;
+}
+
+.barra-admin .container {
+    justify-content: space-between;
+}
+
+.barra-admin .btn {
+    background: var(--ml-yellow);
+    color: #2D3277;
+}
+
+/* productos */
+main h2 {
+    margin: 24px 0 14px;
+    font-weight: 600;
+}
+
+.productos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.producto {
+    position: relative;
+    background: #fff;
+    border-radius: 6px;
+    padding: 14px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .15);
+}
+
+.producto img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.antes {
+    font-size: 14px;
+    color: #999;
+    text-decoration: line-through;
+}
+
+.precio {
+    font-size: 24px;
+}
+
+.envio {
+    font-size: 13px;
+    color: var(--ml-green);
+}
+
+.nombre {
+    margin-top: 6px;
+    font-size: 14px;
+}
+
+/* boton editar (admin) */
+.editar {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #fff;
+    color: var(--ml-blue);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .3);
+}
+
+/* footer */
+.pie {
+    margin-top: 40px;
+    padding: 20px;
+    background: #fff;
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+}
+
+@media (max-width: 900px) {
+    .productos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .top .container {
+        flex-wrap: wrap;
+    }
+
+    .top nav {
+        width: 100%;
+        margin-left: 0;
+    }
+}
