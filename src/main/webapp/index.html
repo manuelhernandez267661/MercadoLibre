@@ -3,106 +3,194 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mercado Libre</title>
+    <meta name="description" content="Portal público de Mercado Libre ITSON: busca productos, filtra por categoría y compra usando API REST con JWT.">
+    <meta name="author" content="Equipo Aplicaciones Web ITSON">
+    <title>Mercado Libre | Portal de compras</title>
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/home.css">
     <link rel="icon" href="assets/img/logo.png">
+    <script src="js/app.js" defer></script>
 </head>
-<!-- para ver el modo admin: <body data-sesion="activa" data-rol="admin"> -->
 <body>
 
     <div class="barra-admin admin-only">
         <div class="container">
-            <span>Modo administrador</span>
-            <a class="btn btn-sm" href="editor.html">✏️ Editar productos</a>
+            <span>Modo administrador activo</span>
+            <a class="btn btn-sm" href="admin/products">Ir al panel clásico</a>
         </div>
     </div>
 
     <header class="top">
-        <div class="container">
-            <a class="logo" href="index.html"><img src="assets/img/logo.png" alt="Mercado Libre"></a>
-            <form class="buscar" action="index.html">
-                <input type="text" name="q" placeholder="Buscar productos, marcas y más...">
+        <div class="container top-grid">
+            <a class="logo" href="index.html" aria-label="Mercado Libre, página de inicio">
+                <img src="assets/img/logo.png" alt="Logotipo de Mercado Libre">
+                <span class="brand-name">mercado<small>libre</small></span>
+            </a>
+
+            <form id="form-buscar" class="buscar" action="index.html" role="search">
+                <label class="sr-only" for="busqueda">Buscar productos</label>
+                <input id="busqueda" type="search" name="q" placeholder="Buscar productos, marcas y más...">
                 <button type="submit">Buscar</button>
             </form>
-            <nav>
-                <a class="solo-invitado" href="#">Crea tu cuenta</a>
+
+            <nav class="menu-cuenta" aria-label="Navegación principal">
+                <span id="nombre-usuario" class="usuario solo-sesion"></span>
+                <a class="solo-invitado" href="login.html#registro">Crea tu cuenta</a>
                 <a class="solo-invitado" href="login.html">Ingresa</a>
-                <a class="solo-sesion" href="index.html">Salir</a>
-                <a href="#">Mis compras</a>
-                <a href="#">🛒</a>
+                <a class="solo-invitado" href="login.jsp">Panel admin</a>
+                <a class="solo-sesion" href="#mis-compras-panel">Mis compras</a>
+                <a id="btn-cerrar-sesion" class="solo-sesion" href="#salir">Salir</a>
+                <a id="btn-carrito" class="carrito" href="#carrito-panel" aria-label="Ir al carrito de compras">
+                    <span aria-hidden="true">🛒</span>
+                    <span id="contador-carrito" class="contador">0</span>
+                </a>
             </nav>
         </div>
     </header>
 
-    <main class="container">
-        <h2>Productos</h2>
-        <div class="productos">
-            <div class="producto">
-                <a class="btn btn-sm editar admin-only" href="editor.html?id=1">✏️ Editar</a>
-                <img src="assets/img/delantal-orangutan.webp" alt="Delantal de cocina divertido de orangután">
-                <p class="antes">$329</p>
-                <p class="precio">$199</p>
-                <p class="envio">Envío gratis</p>
-                <p class="nombre">Delantal de cocina divertido de orangután</p>
-            </div>
-            <div class="producto">
-                <a class="btn btn-sm editar admin-only" href="editor.html?id=2">✏️ Editar</a>
-                <img src="assets/img/delantal-orangutan.webp" alt="Delantal impermeable estampado 3D">
-                <p class="precio">$249</p>
-                <p class="envio">Envío gratis</p>
-                <p class="nombre">Delantal impermeable estampado 3D</p>
-            </div>
-            <div class="producto">
-                <a class="btn btn-sm editar admin-only" href="editor.html?id=3">✏️ Editar</a>
-                <img src="assets/img/delantal-orangutan.webp" alt="Delantal para parrilla y asados">
-                <p class="antes">$399</p>
-                <p class="precio">$279</p>
-                <p class="envio">Envío gratis</p>
-                <p class="nombre">Delantal para parrilla y asados</p>
-            </div>
-            <div class="producto">
-                <a class="btn btn-sm editar admin-only" href="editor.html?id=4">✏️ Editar</a>
-                <img src="assets/img/delantal-orangutan.webp" alt="Delantal gracioso para regalo">
-                <p class="precio">$219</p>
-                <p class="envio">Envío gratis</p>
-                <p class="nombre">Delantal gracioso para regalo</p>
-            </div>
-            <div class="producto">
-                <a class="btn btn-sm editar admin-only" href="editor.html?id=5">✏️ Editar</a>
-                <img src="assets/img/delantal-orangutan.webp" alt="Delantal de chef para hombre y mujer">
-                <p class="antes">$299</p>
-                <p class="precio">$189</p>
-                <p class="envio">Envío gratis</p>
-                <p class="nombre">Delantal de chef para hombre y mujer</p>
-            </div>
-            <div class="producto">
-                <a class="btn btn-sm editar admin-only" href="editor.html?id=6">✏️ Editar</a>
-                <img src="assets/img/delantal-orangutan.webp" alt="Delantal de cocina con tirantes largos">
-                <p class="precio">$229</p>
-                <p class="envio">Envío gratis</p>
-                <p class="nombre">Delantal de cocina con tirantes largos</p>
-            </div>
-            <div class="producto">
-                <a class="btn btn-sm editar admin-only" href="editor.html?id=7">✏️ Editar</a>
-                <img src="assets/img/delantal-orangutan.webp" alt="Delantal para talleres de cocina">
-                <p class="precio">$259</p>
-                <p class="envio">Envío gratis</p>
-                <p class="nombre">Delantal para talleres de cocina</p>
-            </div>
-            <div class="producto">
-                <a class="btn btn-sm editar admin-only" href="editor.html?id=8">✏️ Editar</a>
-                <img src="assets/img/delantal-orangutan.webp" alt="Delantal orangután edición especial">
-                <p class="antes">$459</p>
-                <p class="precio">$349</p>
-                <p class="envio">Envío gratis</p>
-                <p class="nombre">Delantal orangután edición especial</p>
-            </div>
+    <main class="container portal-main">
+
+        <div id="alerta-portal" class="alerta" role="status" aria-live="polite" hidden></div>
+        <div id="estado-carga" class="estado-carga" role="status" aria-live="polite" hidden>Cargando...</div>
+
+        <section class="filtros-seccion" aria-labelledby="titulo-filtros">
+            <article class="hero-resumen">
+                <h1 id="titulo-filtros">Catálogo de productos</h1>
+                <p>Explora y filtra productos en tiempo real sin recargar la página mediante nuestra API REST.</p>
+            </article>
+            <div id="filtros-categorias" class="filtros-chips" role="group" aria-label="Filtrar por categoría"></div>
+        </section>
+
+        <div class="portal-layout">
+            <section class="catalogo-seccion" aria-labelledby="titulo-productos">
+                <h2 id="titulo-productos">Productos disponibles</h2>
+                <div id="catalogo" class="productos"></div>
+            </section>
+
+            <section id="carrito-panel" class="panel carrito-panel" aria-labelledby="titulo-carrito">
+                <div class="panel-cabecera">
+                    <h2 id="titulo-carrito">Tu carrito</h2>
+                    <strong id="total-carrito">$0.00</strong>
+                </div>
+
+                <ul id="lista-carrito" class="lista-carrito"></ul>
+
+                <form id="checkout-form" class="checkout-form">
+                    <h3>Datos de envío y confirmación</h3>
+
+                    <div class="campo">
+                        <label class="requerido" for="cliente-nombre">Nombre del destinatario</label>
+                        <input id="cliente-nombre" name="clienteNombre" type="text"
+                               required minlength="3" maxlength="80"
+                               pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ ]{3,80}"
+                               placeholder="Ej. Ana López">
+                    </div>
+
+                    <div class="campo">
+                        <label class="requerido" for="cliente-email">Correo de confirmación</label>
+                        <input id="cliente-email" name="clienteEmail" type="email"
+                               required placeholder="cliente@mercadolibre.test">
+                    </div>
+
+                    <div class="campo">
+                        <label class="requerido" for="entrega-fecha">Fecha preferida de entrega</label>
+                        <input id="entrega-fecha" name="entregaFecha" type="date"
+                               min="2026-01-01" max="2027-12-31" required>
+                    </div>
+
+                    <fieldset class="campo">
+                        <legend>Modalidad de entrega</legend>
+                        <div class="radio-grupo">
+                            <label><input type="radio" name="entregaTipo" value="domicilio" checked required> Envío a domicilio</label>
+                            <label><input type="radio" name="entregaTipo" value="sucursal" required> Recoger en tienda</label>
+                        </div>
+                    </fieldset>
+
+                    <div class="campo">
+                        <label class="requerido" for="paqueteria">Paquetería</label>
+                        <select id="paqueteria" name="paqueteria" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="estandar">Envío estándar (2-4 días)</option>
+                            <option value="express">Envío express (24 horas)</option>
+                            <option value="punto">Punto de entrega ITSON</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="comprobante">Referencia visual o identificación (opcional)</label>
+                        <input id="comprobante" name="comprobante" type="file" accept="image/*,.pdf">
+                    </div>
+
+                    <div class="campo">
+                        <label for="notas">Indicaciones de entrega</label>
+                        <textarea id="notas" name="notas" maxlength="250"
+                                  placeholder="Referencias del domicilio o persona autorizada..."></textarea>
+                    </div>
+
+                    <div class="campo campo-check">
+                        <label>
+                            <input id="terminos" name="terminos" type="checkbox" required>
+                            Acepto las condiciones de compra y verificación de existencias
+                        </label>
+                    </div>
+
+                    <button id="btn-confirmar-pedido" class="btn btn-primary btn-block" type="submit">
+                        Confirmar compra
+                    </button>
+                </form>
+            </section>
         </div>
+
+        <section id="mis-compras-panel" class="panel compras-panel" aria-labelledby="titulo-compras" hidden>
+            <div class="panel-cabecera">
+                <h2 id="titulo-compras">Mis compras recientes</h2>
+            </div>
+            <div class="tabla-scroll">
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th>Pedido</th>
+                            <th>Productos</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-compras-body"></tbody>
+                </table>
+            </div>
+        </section>
     </main>
 
-    <footer class="pie">
-        <p>Proyecto de Aplicaciones Web, ITSON. No es el sitio oficial de Mercado Libre.</p>
+    <footer class="footer">
+        <div class="container footer-links">
+            <div>
+                <h3>Acerca del proyecto</h3>
+                <ul>
+                    <li><a href="index.html">Catálogo público</a></li>
+                    <li><a href="login.html">Acceso clientes (JWT)</a></li>
+                    <li><a href="login.jsp">Panel clásico (JSP)</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Arquitectura</h3>
+                <ul>
+                    <li>Servlets, JSP, JSTL y EL</li>
+                    <li>API REST JSON + fetch</li>
+                    <li>Autenticación con JWT y MD5</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Entorno</h3>
+                <p id="bom-info"></p>
+            </div>
+            <div>
+                <h3>Accesibilidad</h3>
+                <p>Interfaz semántica, navegación por teclado y contraste legible.</p>
+            </div>
+        </div>
+        <div class="container footer-legal">
+            <p>Proyecto Final — Aplicaciones Web, ITSON. Sitio académico demostrativo; no es el sitio oficial de Mercado Libre.</p>
+        </div>
     </footer>
 
 </body>

@@ -1,2 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Context path=""/>
+<Context path="/index.html">
+  <Environment name="dbUrl" override="false" type="java.lang.String" value="jdbc:mysql://localhost:3306/mercadolibre_db?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=UTC"/>
+  <Environment name="dbUser" override="false" type="java.lang.String" value="javauser"/>
+  <Environment name="dbPassword" override="false" type="java.lang.String" value="Cambiar-123!"/>
+  <Environment name="jwtSecret" override="false" type="java.lang.String" value="MercadoLibre-ITSON-Clave-JWT-Segura-2026!"/>
+</Context>

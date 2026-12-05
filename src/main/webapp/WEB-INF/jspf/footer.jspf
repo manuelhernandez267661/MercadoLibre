@@ -1,0 +1,6 @@
+<%@ page pageEncoding="UTF-8" %>
+<footer class="footer">
+    <div class="container footer-legal">
+        <p>Proyecto Final — Aplicaciones Web, ITSON. Módulo de administración clásico (Servlets, JSP, JSTL y EL).</p>
+    </div>
+</footer>
